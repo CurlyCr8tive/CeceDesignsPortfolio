@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Mail, Github, Linkedin, Twitter } from "lucide-react";
+import QrCode from "@/components/QrCode";
+import { portfolioUrlWithRef, profile } from "@/data/resume";
 
 const socialLinks = [
   { icon: Github, label: "GitHub", url: "https://github.com/CurlyCr8tive" },
@@ -41,6 +43,20 @@ export default function ContactSection() {
           >
             Send Email
           </Button>
+
+          {/* Shown on tablet/desktop only — handy when sharing the site in person */}
+          <div className="hidden md:flex items-center justify-center gap-4 mt-8 pt-6 border-t" data-testid="qr-contact">
+            <QrCode
+              value={portfolioUrlWithRef("portfolio-contact")}
+              label="QR code to open this portfolio on your phone"
+              className="w-24 h-24 border"
+            />
+            <p className="text-left text-sm text-muted-foreground leading-snug max-w-[14rem]">
+              <span className="block font-semibold text-foreground">Open on your phone</span>
+              Scan to save this portfolio or share it later.
+              <span className="block mt-1 text-xs">{profile.portfolio.replace(/^https?:\/\//, "")}</span>
+            </p>
+          </div>
         </Card>
 
         <div>

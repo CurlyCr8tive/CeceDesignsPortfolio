@@ -2,106 +2,47 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Mail, Phone, Code2, Link2, Globe, ExternalLink } from "lucide-react";
+import { Mail, Phone, Code2, Link2, Globe, ExternalLink, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import QrCode from "@/components/QrCode";
+import {
+  profile,
+  summary,
+  skills,
+  experience,
+  education,
+  featuredBuilds,
+  featuredDesigns,
+  portfolioUrlWithRef,
+} from "@/data/resume";
 
 export default function Resume() {
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
+
   const contactInfo = [
-    { icon: Mail, label: "ChericeHeron@gmail.com", href: "mailto:ChericeHeron@gmail.com" },
-    { icon: Phone, label: "(646) 806-1204", href: "tel:6468061204" },
-    { icon: Code2, label: "GitHub", href: "https://github.com/CurlyCre8ive" },
-    { icon: Link2, label: "LinkedIn", href: "https://www.linkedin.com/in/chericeheron" },
-    { icon: Globe, label: "Portfolio", href: "https://cecedesignsportfolio.netlify.app" },
+    { icon: Mail, label: profile.email, href: `mailto:${profile.email}` },
+    { icon: Phone, label: profile.phone, href: profile.phoneHref },
+    { icon: Code2, label: "GitHub", href: profile.github },
+    { icon: Link2, label: "LinkedIn", href: profile.linkedin },
+    { icon: Globe, label: "Portfolio", href: profile.portfolio },
   ];
 
-  const skills = {
-    design: ["UX UI Design", "User Research and Analysis", "Product Strategy", "Compliance and Regulation"],
-    development: ["HTML and CSS", "VS Code", "GitHub", "Claude Code", "Codex"],
-    tools: ["Figma", "Large Language Models", "Optimal Workshop", "Maze", "UsabilityHub", "Canva", "Aider", "Pinecone"],
+  const handleDownload = async () => {
+    setDownloading(true);
+    setDownloadError(false);
+    try {
+      // Loaded on demand so the PDF library isn't part of the normal page load.
+      const { downloadResumePdf } = await import("@/components/resume/ResumePdf");
+      await downloadResumePdf();
+    } catch (err) {
+      console.error(err);
+      setDownloadError(true);
+    } finally {
+      setDownloading(false);
+    }
   };
-
-  const experience = [
-    {
-      title: "Assistant Director",
-      company: "Wayside Out-Reach Development Inc.",
-      location: "NY",
-      period: "2021 – 2024",
-      achievements: [
-        "Managed program operations, documentation, and compliance while supporting recreational and educational services for seniors",
-        "Maintained funding records, synthesized reports, and coordinated support services including entitlement counseling and crisis referrals",
-      ],
-    },
-    {
-      title: "Support Services Planner",
-      company: "Job Path",
-      location: "NY",
-      period: "2019 – 2021",
-      achievements: [
-        "Provided supportive care for individuals with intellectual and developmental disabilities in alignment with OPWDD guidelines",
-        "Supported daily living, safety, and treatment plans while promoting independence and well being",
-        "Built trust with clients and supported engagement in daily routines and community activities",
-      ],
-    },
-    {
-      title: "Retail Sales Associate",
-      company: "American's Best",
-      location: "NY",
-      period: "2018 – 2019",
-      achievements: [
-        "Educated patients on eyewear options, lens care, and frame selection based on prescriptions and lifestyle needs",
-        "Supported patient experience by dispensing glasses, managing appointments, verifying insurance, and addressing questions",
-        "Conducted vision tests and maintained accurate prescription and diagnostic records to support clinical workflows",
-      ],
-    },
-    {
-      title: "Hiring Manager",
-      company: "Paging Zone",
-      location: "NY",
-      period: "2017 – 2018",
-      achievements: [
-        "Managed high volume recruitment across multiple locations for entry level and management roles within wireless retail",
-        "Identified qualified candidates and supported the hiring process from approval through onboarding",
-        "Partnered with hiring managers to align hiring needs and coordinated interviews to ensure strong candidate fit",
-      ],
-    },
-  ];
-
-  const education = [
-    {
-      program: "AI Native Program",
-      institution: "Pursuit",
-      location: "New York, NY",
-      year: "2025",
-    },
-    {
-      program: "UX/UI Design",
-      institution: "Springboard",
-      location: "New York, NY",
-      year: "2023",
-    },
-    {
-      program: "Biology",
-      institution: "City College of New York",
-      location: "New York, NY",
-      year: "2015",
-    },
-    {
-      program: "Anthropology",
-      institution: "Hunter College",
-      location: "New York, NY",
-      year: "2010",
-    },
-  ];
-
-  const featuredBuilds = [
-    { name: "Nephra", href: "https://nephra-production.up.railway.app/auth" },
-    { name: "Pursuit Connection OS", href: "https://connectionos.vercel.app" },
-  ];
-
-  const featuredDesigns = [
-    { name: "Influencer CRM", href: "https://www.figma.com/proto/P7CFHupP8gjnQlTDUl0E6R/1V1-Me-Frames?node-id=1-1015&p=f&t=kKh5C1k4HFk6FveG-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" },
-    { name: "My Makeup Bag", href: "https://www.figma.com/proto/mLU5fl7zKiiqdQR0cuojyS/My-Makeup-Bag-Prototype?node-id=95-2150&t=MkHqGgaIilkdP5Jx-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" },
-  ];
 
   return (
     <div className="min-h-screen">
@@ -109,13 +50,34 @@ export default function Resume() {
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-4 bg-gradient-to-b from-primary/5 to-transparent">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10">
+          <div className="min-w-0">
           <h1 className="text-5xl md:text-6xl font-serif font-bold mb-3" data-testid="text-resume-name">
-            Cherice Heron
+            {profile.name}
           </h1>
           <p className="text-lg md:text-xl text-primary font-medium mb-6">
-            AI Product Designer | UX/UI Designer | AI Solutions Architect
+            {profile.headline}
           </p>
+
+          <div className="mb-6">
+            <Button
+              size="lg"
+              onClick={handleDownload}
+              disabled={downloading}
+              className="rounded-full px-6"
+              data-testid="button-download-resume"
+            >
+              {downloading ? (
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" />
+              ) : (
+                <Download className="w-4 h-4 mr-2" aria-hidden="true" />
+              )}
+              {downloading ? "Preparing PDF…" : "Download PDF"}
+            </Button>
+            <p role="status" className="text-sm text-destructive mt-2 min-h-[1.25rem]">
+              {downloadError ? "Sorry, the PDF couldn't be created. Please try again." : ""}
+            </p>
+          </div>
 
           <div className="flex flex-wrap gap-3 mb-8">
             {contactInfo.map((contact, index) => (
@@ -167,6 +129,24 @@ export default function Resume() {
               </div>
             </div>
           </div>
+          </div>
+
+          {/* QR code: most useful on large screens and when shown in person */}
+          <figure
+            className="hidden md:flex shrink-0 flex-col items-center gap-2 self-start rounded-xl border bg-card p-4 shadow-sm"
+            data-testid="qr-resume"
+          >
+            <QrCode
+              value={portfolioUrlWithRef("resume-page")}
+              label="QR code linking to Cherice Heron's portfolio"
+              className="w-32 h-32"
+            />
+            <figcaption className="text-center text-xs text-muted-foreground leading-snug">
+              Scan to view my portfolio
+              <br />
+              <span className="font-medium text-foreground">{profile.portfolio.replace(/^https?:\/\//, "")}</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -176,7 +156,7 @@ export default function Resume() {
           <Card className="p-8 hover-elevate">
             <h2 className="text-3xl font-serif font-bold mb-4">Professional Summary</h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              AI Product Designer specializing in compliant, accessibility‑first UI with expert skills in research and design principles, product management, AI implementation and ethical AI design. Led AI and consumer product builds that transform complex data into usable experiences while maintaining clear boundaries around risk, interpretation, and trust.
+              {summary}
             </p>
           </Card>
         </div>
