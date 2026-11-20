@@ -152,26 +152,6 @@ export const serviceGroups: ServiceGroup[] = [
         },
       },
       {
-        id: "ai-training",
-        name: "AI tool training and workshops",
-        rate: null,
-        details: {
-          what: "Hands-on sessions that help your team use AI tools confidently and responsibly.",
-          work: "I tailor the content to your team's tools and skill level and run live, practical workshops with real tasks.",
-          receive: "Workshop sessions, slides, and take-home guides your team can refer back to.",
-        },
-      },
-      {
-        id: "process-improvement",
-        name: "Process-improvement consulting",
-        rate: null,
-        details: {
-          what: "Looking closely at how work gets done today and finding ways to make it simpler and faster.",
-          work: "I observe and map your current process, identify bottlenecks and duplicated effort, and design a better way of working.",
-          receive: "A current-versus-improved process map and a practical action plan for making the change.",
-        },
-      },
-      {
         id: "ai-adoption",
         name: "AI adoption support",
         rate: null,
@@ -182,6 +162,34 @@ export const serviceGroups: ServiceGroup[] = [
         },
       },
     ],
+  },
+];
+
+/**
+ * On hold — not shown on the site. These will be offered once official
+ * certifications are complete. To bring one back, move it into the
+ * "AI Enablement Services" list above.
+ */
+export const servicesOnHold: Service[] = [
+  {
+    id: "ai-training",
+    name: "AI tool training and workshops",
+    rate: null,
+    details: {
+      what: "Hands-on sessions that help your team use AI tools confidently and responsibly.",
+      work: "I tailor the content to your team's tools and skill level and run live, practical workshops with real tasks.",
+      receive: "Workshop sessions, slides, and take-home guides your team can refer back to.",
+    },
+  },
+  {
+    id: "process-improvement",
+    name: "Process-improvement consulting",
+    rate: null,
+    details: {
+      what: "Looking closely at how work gets done today and finding ways to make it simpler and faster.",
+      work: "I observe and map your current process, identify bottlenecks and duplicated effort, and design a better way of working.",
+      receive: "A current-versus-improved process map and a practical action plan for making the change.",
+    },
   },
 ];
 
