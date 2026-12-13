@@ -6,6 +6,8 @@ import project1 from "@assets/Screenshot (213)_1763432063864.png";
 import project2 from "@assets/Screenshot (217)_1763434952523.png";
 import makeupBagImage from "@/../../attached_assets/Screenshot (229)_1763466455741.png";
 import connectionOsImage from "@/../../attached_assets/connectionos-featured.png";
+import raiseLocalImage from "@assets/raise-local-featured.jpg";
+import fefImage from "@assets/fef-featured.jpg";
 
 const projects = [
   {
@@ -46,6 +48,25 @@ const projects = [
     ctaLabel: "View Case Study",
     liveLink: "https://www.figma.com/proto/mLU5fl7zKiiqdQR0cuojyS/My-Makeup-Bag-Prototype?node-id=95-2150&t=MkHqGgaIilkdP5Jx-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
     liveLinkLabel: "View Prototype"
+  },
+  {
+    title: "Raise Local",
+    description: "A matchmaking platform that connects nonprofits with local businesses ready to support their fundraising campaigns, built with the founder of Verified Consulting through Pursuit's Small Business Builder program.",
+    image: raiseLocalImage,
+    tags: ["JavaScript", "Supabase", "Claude API"],
+    link: "https://raise-local-platform.onrender.com/",
+    ctaLabel: "View Live Demo"
+  },
+  {
+    title: "FEF Career Lab LMS",
+    description: "A learning management system for Food Education Fund's Career Lab: attendance, rubric-based scoring across five career competencies, and at-risk flags, synced with Salesforce.",
+    image: fefImage,
+    imageClassName: "object-left-top",
+    tags: ["Figma", "React", "Supabase", "Salesforce"],
+    link: "/projects/fef-career-lab",
+    ctaLabel: "View Case Study",
+    liveLink: "https://www.figma.com/design/Q5cswt7xbJITZCYcXjBisi",
+    liveLinkLabel: "View Figma File"
   },
 ];
 
