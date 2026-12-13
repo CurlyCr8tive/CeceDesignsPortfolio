@@ -54,7 +54,7 @@ const projects = [
     description: "A matchmaking platform that connects nonprofits with local businesses ready to support their fundraising campaigns, built with the founder of Verified Consulting through Pursuit's Small Business Builder program.",
     image: raiseLocalImage,
     tags: ["JavaScript", "Supabase", "Claude API"],
-    link: "https://raise-local-platform.onrender.com/",
+    link: "https://raise-local-platform.onrender.com/?demo=1&demo_token=N0laA0yfRfbp-cEUvqVR9oQ-s2kDjgxZ&v=3",
     ctaLabel: "View Live Demo"
   },
   {
